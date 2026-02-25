@@ -1,0 +1,362 @@
+body { padding-bottom: 40px; }
+.card { border-radius: 1rem; }
+.table td, .table th { vertical-align: middle; }
+
+/* ===== ЛОГОТИП ===== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.brand-logo {
+  height: 32px;
+  width: auto;
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  font-size: 18px;
+}
+
+.main-nav {
+  margin-left: 200px; /* можешь увеличить до 60px если нужно дальше */
+}
+
+/* ===== Категории: заголовок страницы ===== */
+.page-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.page-title{
+  margin:0;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+
+.page-subtitle{
+  margin-top:6px;
+  font-size:13px;
+  color:#6b7280;
+}
+
+/* ===== Карточка мягче ===== */
+.card-soft{
+  border:1px solid rgba(0,0,0,.06);
+}
+
+/* ===== Табы ===== */
+.tabs{
+  list-style:none;
+  display:flex;
+  gap:8px;
+  padding:0;
+  margin:0 0 14px 0;
+}
+
+.tab-btn{
+  border:1px solid rgba(0,0,0,.10);
+  background:#fff;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+.tab-btn:hover{
+  transform: translateY(-1px);
+}
+
+.tab-btn.is-active{
+  border-color: rgba(0,0,0,.25);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  font-weight:600;
+}
+
+/* ===== Панели ===== */
+.tab-panel{ display:none; }
+.tab-panel.is-active{ display:block; }
+
+/* ===== Таблица “чище” ===== */
+.table-clean thead th{
+  color:#6b7280;
+  font-weight:600;
+  font-size:13px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.table-clean tbody td{
+  border-top:1px solid rgba(0,0,0,.06);
+}
+
+/* ===== Название категории + цветной маркер ===== */
+.cat-name{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+}
+
+.cat-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.cat-dot-expense{ background:#ef4444; } /* красный */
+.cat-dot-income{ background:#22c55e; }  /* зелёный */
+
+/* ===== Пустое состояние ===== */
+.empty{
+  padding:18px;
+  border:1px dashed rgba(0,0,0,.15);
+  border-radius:12px;
+  background:#fafafa;
+}
+
+.empty-title{
+  font-weight:700;
+  margin-bottom:4px;
+}
+
+.empty-text{
+  color:#6b7280;
+  font-size:14px;
+}
+
+/* ===== Формы (единый стиль) ===== */
+
+.form-group{
+  margin-bottom: 16px;
+}
+
+.form-label{
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top: 8px;
+}
+
+/* Ошибки формы */
+.form-error{
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  border: 1px solid rgba(153,27,27,.15);
+}
+
+.field-error{
+  margin-top: 6px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* Чуть мягче поля */
+.form-control, .form-select{
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0,0,0,.12);
+}
+
+.form-control:focus, .form-select:focus{
+  border-color: rgba(99,102,241,.7);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* ===== Footer ===== */
+
+.site-footer{
+  margin-top: 60px;
+  padding: 24px 0;
+  background: #111827;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand{
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.footer-tagline{
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.footer-right{
+  text-align: right;
+}
+
+/* ===== Transaction: цвет категории по типу ===== */
+
+.select-income {
+  border-color: rgba(34, 197, 94, .65) !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .12) !important;
+}
+
+.select-expense {
+  border-color: rgba(239, 68, 68, .65) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .12) !important;
+}
+
+html, body { height: 100%; }
+
+.layout-wrapper{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-grow-1{
+  flex: 1;
+}
+
+/* ===== Dashboard: фильтр ===== */
+.filter-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:end;
+}
+
+.filter-item{
+  min-width: 180px;
+}
+
+.filter-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* ===== Dashboard: кликабельные карточки ===== */
+.stat-card{
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.stat-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0,0,0,.10);
+}
+
+.stat-hint{
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.stat-income{
+  border-left: 4px solid rgba(34,197,94,.9);
+}
+
+.stat-expense{
+  border-left: 4px solid rgba(239,68,68,.9);
+}
+
+/* ===== Sidebar widgets ===== */
+
+.sidebar-stack{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.sidebar-card-title{
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:10px;
+  letter-spacing:-0.01em;
+}
+
+/* контейнер для чужих информеров */
+.forex-widget{
+  overflow:hidden;
+}
+
+/* переопределяем внешний вид таблиц информера */
+.forex-widget table{
+  width:100% !important;
+  border-collapse: collapse !important;
+  font-size: 12px !important;
+  color: #111827 !important;
+}
+
+.forex-widget td, .forex-widget th{
+  padding: 8px 8px !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+  background: #ffffff !important;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.forex-widget tr:nth-child(even) td{
+  background: #f9fafb !important;
+}
+
+/* ссылки */
+.forex-widget a{
+  color: #111827 !important;
+  text-decoration: none !important;
+  font-weight: 600;
+}
+.forex-widget a:hover{
+  text-decoration: underline !important;
+}
+
+/* первая строка "заголовок" */
+.forex-widget tr:first-child td{
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+.forex-widget tr:first-child a{
+  color: #ffffff !important;
+}
+
+/* делаем цифры чуть читаемее */
+.forex-widget td[id]{
+  font-variant-numeric: tabular-nums;
+}
+
+/* адаптив: чтобы в сайдбаре было чуть плотнее */
+@media (max-width: 991.98px){
+  .sidebar-card .card-body{
+    padding: 14px;
+  }
+  .forex-widget td{
+    padding: 7px 6px !important;
+    font-size: 12px !important;
+  }
+}
