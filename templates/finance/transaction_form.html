@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Операция{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Операция</h1>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="mb-3">
+            <label class="form-label">Дата</label>
+            {{ form.date }}
+            {{ form.date.errors }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Категория</label>
+            {{ form.category }}
+            {{ form.category.errors }}
+            <div class="form-text">Категории управляются в разделе «Категории».</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Сумма</label>
+            {{ form.amount }}
+            {{ form.amount.errors }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Комментарий</label>
+            {{ form.note }}
+            {{ form.note.errors }}
+          </div>
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+          <a class="btn btn-link" href="{% url 'transaction_list' %}">Отмена</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+
+  const catKindMap = {{ cat_kind_map_json|safe }};
+  const select = document.getElementById("id_category");
+
+  function applyCategoryStyle() {
+    if (!select) return;
+    select.classList.remove("select-income", "select-expense");
+
+    const kind = catKindMap[String(select.value)];
+    if (kind === "INCOME") select.classList.add("select-income");
+    if (kind === "EXPENSE") select.classList.add("select-expense");
+  }
+
+  if (select) {
+    applyCategoryStyle();
+    select.addEventListener("change", applyCategoryStyle);
+  }
+
+  const dateInput = document.getElementById("id_date");
+  function openPicker(el) {
+    if (el && typeof el.showPicker === "function") el.showPicker();
+  }
+  if (dateInput) {
+    dateInput.addEventListener("focus", () => openPicker(dateInput));
+    dateInput.addEventListener("click", () => openPicker(dateInput));
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% block title %}Анализ данных{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Анализ данных</h1>
+    <div class="page-subtitle">Диаграммы и суммы считаются только в выбранном периоде</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'transaction_create' %}">+ Операция</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'category_create' %}">+ Категория</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+
+    <!-- Фильтр по датам -->
+    <div class="card shadow-sm card-soft mb-3">
+      <div class="card-body">
+        <form method="get" class="filter-row">
+          <div class="filter-item">
+            <label class="form-label mb-1">С</label>
+            <input class="form-control" type="date" name="from" value="{{ date_from }}">
+          </div>
+          <div class="filter-item">
+            <label class="form-label mb-1">По</label>
+            <input class="form-control" type="date" name="to" value="{{ date_to }}">
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary" type="submit">Применить</button>
+            <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Сбросить</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Карточки-суммы (кликабельные) -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm stat-card stat-income" id="incomeCard" role="button" tabindex="0">
+          <div class="card-body">
+            <div class="text-muted">Доходы</div>
+            <div class="display-6">{{ income_total|floatformat:2 }}</div>
+            <div class="stat-hint">Нажми, чтобы посмотреть список</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm stat-card stat-expense" id="expenseCard" role="button" tabindex="0">
+          <div class="card-body">
+            <div class="text-muted">Расходы</div>
+            <div class="display-6">{{ expense_total|floatformat:2 }}</div>
+            <div class="stat-hint">Нажми, чтобы посмотреть список</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm stat-card" id="balanceCard">
+          <div class="card-body">
+            <div class="text-muted">Баланс</div>
+            <div class="display-6">{{ balance|floatformat:2 }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- График + диаграмма -->
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="card shadow-sm card-soft">
+          <div class="card-body">
+            <h2 class="h5">Доходы и расходы по месяцам</h2>
+            <canvas id="monthChart" height="120"></canvas>
+            <div class="text-muted small mt-2">Если данных нет — добавьте операции.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card shadow-sm card-soft">
+          <div class="card-body">
+            <h2 class="h5">Расходы по категориям</h2>
+            <div class="text-muted small mb-2">Нажмите на сектор, чтобы открыть список операций</div>
+            <canvas id="catChart" height="140"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <aside class="col-lg-4">
+    <div class="sidebar-stack">
+
+      <div class="card shadow-sm card-soft sidebar-card">
+        <div class="card-body">
+          <div class="sidebar-card-title">Курсы валют (ЦБ РФ)</div>
+
+          <div class="forex-widget">
+            <table class="forexpf_">
+              <tr>
+                <td valign="top" colspan="3">
+                  <a href="http://www.profinance.ru/" title="Курсы валют ЦБ РФ" target="_blank">
+                    Курсы валют ЦБ РФ
+                  </a>
+                </td>
+              </tr>
+
+              <tr><td>Дата:</td><td id="pfdt1">00:00</td><td id="pfdt2">00:00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс доллара</a></td><td id="usrutd">0.00</td><td id="usrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_eur.asp" target="_blank">Курс евро</a></td><td id="eurutd">0.00</td><td id="eurutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс фунта</a></td><td id="gbrutd">0.00</td><td id="gbrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс бел. рубля</a></td><td id="byrutd">0.00</td><td id="byrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс тенге</a></td><td id="kzrutd">0.00</td><td id="kzrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс юаня</a></td><td id="cnrutd">0.00</td><td id="cnrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс гривны</a></td><td id="uarutd">0.00</td><td id="uarutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс франка</a></td><td id="chrutd">0.00</td><td id="chrutm">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/currency_usd.asp" target="_blank">Курс йены</a></td><td id="jprutd">0.00</td><td id="jprutm">0.00</td></tr>
+            </table>
+
+            <script src="https://informers.forexpf.ru/php/cbrf.php?id=012345678"></script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Товарные рынки -->
+      <div class="card shadow-sm card-soft sidebar-card">
+        <div class="card-body">
+          <div class="sidebar-card-title">Товарные рынки</div>
+
+          <div class="forex-widget">
+            <table class="forexpf_">
+              <tr>
+                <td colspan="3">
+                  <a href="http://www.profinance.ru/quote_show.php" title="товарные рынки" target="_blank">
+                    Товарные рынки
+                  </a>
+                </td>
+              </tr>
+
+              <tr><td></td><td>bid</td><td>ask</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/gold/" target="_blank">Золото</a></td><td id="cgoldb">0.00</td><td id="cgolda">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/silver/" target="_blank">Серебро</a></td><td id="csilverb">0.00</td><td id="csilvera">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/platinum/" target="_blank">Платина</a></td><td id="cplatb">0.00</td><td id="cplata">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/palladium/" target="_blank">Палладий</a></td><td id="cpallb">0.00</td><td id="cpalla">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/alum/" target="_blank">Алюминий</a></td><td id="calumb">0.00</td><td id="caluma">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/nikel/" target="_blank">Никель</a></td><td id="cnickelb">0.00</td><td id="cnickela">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/copper/" target="_blank">Медь</a></td><td id="ccopperb">0.00</td><td id="ccoppera">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/brent/" target="_blank">Нефть Брент</a></td><td id="cbrentb">0.00</td><td id="cbrenta">0.00</td></tr>
+              <tr><td><a href="http://www.profinance.ru/chart/lightsweet/" target="_blank">Нефть Лайт</a></td><td id="clightb">0.00</td><td id="clighta">0.00</td></tr>
+              <tr><td id="ccomtm" colspan="3"></td></tr>
+            </table>
+
+            <script src="https://informers.forexpf.ru/js/legacy/commod/017864523.js"></script>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+</div>
+
+<!-- Модалка со списком операций -->
+<div class="modal fade" id="txModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="txModalTitle">Операции</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-clean align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Категория</th>
+                <th>Комментарий</th>
+                <th class="text-end">Сумма</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+        <div class="text-muted small mt-2" id="txModalSummary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const months = {{ months_json|safe }};
+  const income = {{ income_json|safe }};
+  const expense = {{ expense_json|safe }};
+
+  const expCatLabels = {{ exp_cat_labels_json|safe }};
+  const expCatValues = {{ exp_cat_values_json|safe }};
+
+  const txData = {{ tx_json|safe }};
+
+  function fmt2(n){ return (Math.round(n * 100) / 100).toFixed(2); }
+
+  function openTxModal(title, rows){
+    document.getElementById("txModalTitle").textContent = title;
+
+    const body = document.getElementById("txTableBody");
+    body.innerHTML = "";
+
+    let sum = 0;
+    rows.forEach(r => {
+      sum += r.amount;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.date}</td>
+        <td>${r.kind === "INCOME" ? "🟢 Доход" : "🔴 Расход"} · ${r.category_name}</td>
+        <td class="text-muted">${(r.note || "")}</td>
+        <td class="text-end">${fmt2(r.amount)}</td>
+      `;
+      body.appendChild(tr);
+    });
+
+    const summary = document.getElementById("txModalSummary");
+    summary.textContent = rows.length
+      ? `Операций: ${rows.length} • Сумма: ${fmt2(sum)}`
+      : "Операций в выбранном периоде нет.";
+
+    const modal = new bootstrap.Modal(document.getElementById("txModal"));
+    modal.show();
+  }
+
+  const incomeCard = document.getElementById("incomeCard");
+  const expenseCard = document.getElementById("expenseCard");
+
+  function incomeRows(){ return txData.filter(r => r.kind === "INCOME"); }
+  function expenseRows(){ return txData.filter(r => r.kind === "EXPENSE"); }
+
+  if (incomeCard) incomeCard.addEventListener("click", () => openTxModal("Доходы (в периоде)", incomeRows()));
+  if (expenseCard) expenseCard.addEventListener("click", () => openTxModal("Расходы (в периоде)", expenseRows()));
+
+  const ctx1 = document.getElementById('monthChart');
+  new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        {label: 'Доходы', data: income, tension: 0.2},
+        {label: 'Расходы', data: expense, tension: 0.2},
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+
+  const ctx2 = document.getElementById('catChart');
+  const catChart = new Chart(ctx2, {
+    type: 'doughnut',
+    data: { labels: expCatLabels, datasets: [{ data: expCatValues }] },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      onClick: (evt) => {
+        const points = catChart.getElementsAtEventForMode(evt, 'nearest', { intersect: true }, true);
+        if (!points.length) return;
+        const idx = points[0].index;
+        const catName = expCatLabels[idx];
+
+        const rows = txData.filter(r => r.kind === "EXPENSE" && r.category_name === catName);
+        openTxModal(`Расходы: ${catName}`, rows);
+      }
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Категория{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Категория</h1>
+    <div class="page-subtitle">Создайте или отредактируйте категорию для доходов/расходов</div>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'category_list' %}">← Назад</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm card-soft">
+      <div class="card-body p-4">
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="form-error">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          <div class="form-group">
+            <label class="form-label" for="{{ form.kind.id_for_label }}">Тип</label>
+            {{ form.kind }}
+            {% if form.kind.errors %}
+              <div class="field-error">{{ form.kind.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="{{ form.name.id_for_label }}">Название</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+              <div class="field-error">{{ form.name.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <a class="btn btn-outline-secondary" href="{% url 'category_list' %}">Отмена</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
