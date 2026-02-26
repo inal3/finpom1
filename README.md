@@ -4,14 +4,13 @@
 - Регистрация/вход/выход
 - Категории доходов и расходов (только свои)
 - Операции (доход/расход): добавить/редактировать/удалить (только свои)
-- Дашборд с диаграммами и графиками (Chart.js)
+- Диаграмма и график
 
 ## Быстрый старт
 
-```bash
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-source .venv/bin/activate
+.venv\Scripts\activate
 
 pip install -r requirements.txt
 python manage.py migrate
